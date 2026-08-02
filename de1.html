@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuyến Đi Tri Thức - Trắc Nghiệm Tin Học</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts (Plus Jakarta Sans - Chuẩn Gen Z) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #0077ff;
+            --ocean-blue: #00b4d8;
+            --sky-bg: #eef7ff;
+            --card-shadow: 0 10px 25px -5px rgba(0, 119, 255, 0.08);
+            --hover-shadow: 0 15px 30px -5px rgba(0, 119, 255, 0.18);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e0f2fe 100%);
+            background-attachment: fixed;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0, 102, 204, 0.08);
+        }
+
+        .header-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: var(--primary-blue);
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #0052cc, #00b4d8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Question Card Style */
+        .question-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 2px solid #e2e8f0;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+            border-color: #bae6fd;
+        }
+
+        .question-number {
+            background: #e0f2fe;
+            color: var(--primary-blue);
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        /* Option Item Custom */
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            border: 2px solid #f1f5f9;
+            background-color: #f8fafc;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .option-label:hover {
+            background-color: #f0f9ff;
+            border-color: #7dd3fc;
+            color: var(--primary-blue);
+        }
+
+        .form-check-input {
+            width: 1.25em;
+            height: 1.25em;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        /* Review Mode Colors */
+        .question-card.correct-card {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+        }
+
+        .question-card.incorrect-card {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+
+        .badge-answer-correct {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 600;
+        }
+
+        .badge-answer-wrong {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 600;
+        }
+
+        /* Result Dashboard */
+        .result-dashboard {
+            background: linear-gradient(135deg, #0077ff 0%, #00b4d8 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 15px 30px rgba(0, 180, 216, 0.3);
+        }
+
+        /* Custom Button */
+        .btn-genz {
+            background: linear-gradient(45deg, #0077ff, #00b4d8);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(0, 119, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-genz:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 25px rgba(0, 119, 255, 0.4);
+            color: white;
+        }
+
+        .btn-restart {
+            background: linear-gradient(45deg, #ff7e5f, #feb47b);
+            border: none;
+            color: white;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(255, 126, 95, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-restart:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 25px rgba(255, 126, 95, 0.4);
+            color: white;
+        }
+    </style>
+</head>
+<body class="py-4 py-md-5">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Header Container -->
+            <div class="main-card p-4 p-md-5 mb-4 text-center">
+                <span class="header-tag mb-3">✈️ KÍNH CHÀO MỪNG BẠN ĐẾN VỚI HÀNH TRÌNH</span>
+                <h1 class="fw-bold gradient-text display-5 mb-2">Đề Thi Trắc Nghiệm Tin Học</h1>
+                <p class="text-muted fs-6 mb-0">Thời gian làm bài: <span class="badge bg-info text-dark rounded-pill">Vô thời hạn ⏳</span></p>
+            </div>
+
+            <!-- Dashboard Kết Quả -->
+            <div id="resultBox" class="result-dashboard p-4 mb-4 text-center" style="display: none;">
+                <h3 class="fw-bold mb-3">🎉 Kết Quả "Chuyến Bay" Của Bạn</h3>
+                <div class="row g-3 justify-content-center">
+                    <div class="col-6 col-sm-4">
+                        <div class="bg-white bg-opacity-25 rounded-4 p-3">
+                            <span class="d-block fs-6">Số câu đúng</span>
+                            <span id="scoreText" class="fs-2 fw-bold">0 / 0</span>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-4">
+                        <div class="bg-white bg-opacity-25 rounded-4 p-3">
+                            <span class="d-block fs-6">Tỷ lệ chính xác</span>
+                            <span id="percentageText" class="fs-2 fw-bold">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Bài Thi -->
+            <form id="quizForm">
+                <div id="quizContainer"></div>
+
+                <div class="text-center my-5">
+                    <button type="button" id="submitBtn" class="btn btn-genz btn-lg" onclick="submitQuiz()">🚀 NỘP BÀI THI</button>
+                    <button type="button" id="restartBtn" class="btn btn-restart btn-lg ms-2" onclick="resetQuiz()" style="display: none;">🔄 LÀM LẠI BÀI THI</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Dữ liệu câu hỏi & đáp án
+    const quizData = [
+        // Source 1
+        { q: "1) Khi khởi động máy tính, phần mềm nào sẽ được thực hiện trước?", options: ["Phần mềm gõ tiếng Việt.", "Hệ điều hành.", "Chương trình diệt Virus máy tính.", "Phần mềm MS Word, MS Excel."], answer: 1 },
+        { q: "2) Trong môi trường Windows, ta có thể chạy cùng lúc:", options: ["Nhiều chương trình ứng dụng khác nhau.", "2 chương trình.", "Chỉ chạy một chương trình.", "Tất cả đều sai."], answer: 0 },
+        { q: "3) Microsoft Windows là hệ điều hành với giao diện đồ họa có nghĩa là:", options: ["Có các màn hình giao tiếp với người sử dụng rất thân thiện và dễ sử dụng.", "Có các màn hình giao tiếp với người sử dụng được xây dựng từ các thành phần đồ họa đẹp, có tính thẩm mỹ cao.", "Có các màn hình giao tiếp với người dùng gồm các biểu tượng và cửa sổ.", "Tất cả đều đúng."], answer: 3 },
+        { q: "4) Nhấp chuột phải vào ổ đĩa T: trong cửa sổ Window Explorer và chọn menu Format có mục đích:", options: ["Xem các thông tin chi tiết về ổ đĩa T:", "Thực hiện chức năng định dạng lại ổ đĩa T:", "Thực hiện chức năng sao chép dữ liệu của ổ đĩa T:", "Thực hiện chức năng phân vùng cho ổ đĩa T:"], answer: 1 },
+        { q: "5) Thao tác nhấp chuột phải vào biểu tượng của thư mục/tập tin và chọn Properties là để:", options: ["Xem thuộc tính thư mục/tập tin.", "Sao chép thư mục/tập tin.", "Đổi tên thư mục/tập tin.", "Xoá thư mục/tập tin."], answer: 0 },
+        { q: "6) Trong Tin học, tập tin (file) là khái niệm chỉ:", options: ["Một văn bản chứa các thông tin do người dùng tạo ra.", "Một đơn vị lưu trữ thông tin cơ bản.", "Tập hợp các thông tin có cùng bản chất được lưu trữ trên đĩa từ.", "Một gói tin chứa các thông tin có cùng bản chất."], answer: 1 },
+        { q: "7) Trong Tin học, thư mục (folder) là một:", options: ["Tập tin đặc biệt không có phần mở rộng.", "Tập hợp các tập tin và thư mục con.", "Phần ổ đĩa chứa một tập hợp các tập tin.", "Mục lục để tra cứu thông tin."], answer: 1 },
+        { q: "8) Trong Windows, muốn xem tổ chức các tập tin và thư mục trên đĩa, ta có thể sử dụng:", options: ["My Computer hoặc Windows Explorer.", "My Computer hoặc Recycle Bin.", "Windows Explorer hoặc Recycle Bin.", "My Computer hoăc My Network Places."], answer: 0 },
+        { q: "9) Trong hệ điều hành Windows, tên của thư mục được đặt:", options: ["Bắt buộc phải dùng chữ in hoa để đặt tên thư mục.", "Bắt buộc không được có phần mở rộng.", "Thường được đặt theo quy cách đặt phần tên của tập tin.", "Bắt buộc phải có phần mở rộng."], answer: 2 },
+        { q: "10) Muốn khởi động chương trình Windows Explorer, người dùng có thể:", options: ["Nhấp chuột phải vào biểu tượng Computer trên Desktop, chọn Explore.", "Nhấp chuột phải vào menu Start, chọn Explore.", "Nhấn tổ hợp phím Windows + E.", "Tất cả đều đúng."], answer: 3 },
+        { q: "11) Trong Windows, để chọn một lúc các file/folder nằm liền nhau trong một danh sách, ta thực hiện:", options: ["Giữ phím Ctrl và nhấp chuột vào từng mục muốn chọn trong danh sách.", "Giữ phím Alt và nhấp chuột vào từng mục muốn chọn trong danh sách.", "Nháy chuột ở mục đầu, ấn và giữ Shift nhấp chuột ở mục cuối.", "Giữ phím Tab và nhấp chuột vào từng mục muốn chọn trong danh sách."], answer: 2 },
+        { q: "12) Trong Windows, để chọn một lúc các file/folder nằm không kề nhau trong một danh sách, ta thực hiện:", options: ["Giữ phím Ctrl và nhấp chuột vào từng mục muốn chọn trong danh sách.", "Giữ phím Alt và nhấp chuột vào từng mục muốn chọn trong danh sách.", "Nháy chuột ở mục đầu, ấn và giữ Shift nhấp chuột ở mục cuối.", "Giữ phím Tab và nhấp chuột vào từng mục muốn chọn trong danh sách."], answer: 0 },
+        { q: "13) Thực hiện trình tự các thao tác nào để sao chép đối tượng:", options: ["Chọn đối tượng, giữ phím Shift và kéo sang folder muốn sao chép đến.", "Chọn đối tượng, nhấn Ctrl + C, chọn vị trí sao chép đến, nhấn Ctrl + X.", "Chọn đối tượng, nhấn Ctrl + C, chọn vị trí sao chép đến, nhấn Ctrl + V.", "Chọn đối tượng, nhấn Ctrl + X, chọn vị trí sao chép đến, nhấn Ctrl + V."], answer: 2 },
+        { q: "14) Trong Windows, Shortcut có ý nghĩa gì?", options: ["Tạo đường tắt để truy cập nhanh.", "Là một thư mục có chứa tập tin khởi động chương trình.", "Là một chương trình trên màn hình Desktop.", "Tất cả đều sai."], answer: 0 },
+        { q: "15) Chúng ta sử dụng chương trình nào của Windows để quản lý các tập tin và thư mục?", options: ["Microsoft Office.", "Accessories.", "Control Panel.", "Windows Explorer."], answer: 3 },
+        { q: "16) Trong Windows, phím tắt nào giúp bạn truy cập nhanh menu Start để có thể Shutdown máy?", options: ["Alt + Esc.", "Ctrl + Esc.", "Ctrl + Alt + Esc.", "Tất cả đều sai."], answer: 1 },
+        { q: "17) Tổ hợp phím nào có chức năng xem màn hình Desktop?", options: ["Shift + D.", "Alt + D.", "Ctrl + D.", "Windows + D."], answer: 3 },
+        { q: "18) Trong Windows, vị trí mặc định của thanh Taskbar là:", options: ["Bên phải màn hình.", "Bên trái màn hình.", "Dưới đáy màn hình.", "Lề bên trên màn hình."], answer: 2 },
+        { q: "19) Trong Windows, để lưu nội dung màn hình vào bộ nhớ Clipboard ta sử dụng phím nào?", options: ["Ctrl + C.", "Ctrl + Ins", "Print Screen.", "Ins."], answer: 2 },
+        { q: "20) Đơn vị nào sau đây dùng để biểu thị dung lương thông tin của tập tin:", options: ["Bps.", "Byte.", "Bitrate.", "Kilobit."], answer: 1 },
+        { q: "21) Chế độ nào sau đây dùng để tạm dừng làm việc với máy tính trong một khoảng thời gian ngắn (khi cần làm việc trở lại chỉ cần di chuyển chuột hoặc ấn phím bất kỳ)?", options: ["Restart.", "Shut down.", "Stand by.", "Restart in MS-DOS Mode."], answer: 2 },
+
+        // Source 2
+        { q: "22) Thành phần cơ bản của máy tính là gì?", options: ["Nhóm thiết bị nhập/xuất, CPU, nhóm thiết bị lưu trữ", "CPU, RAM, ROM", "Màn hình, bàn phím và CPU", "CPU, Mainboard, Ram"], answer: 0 },
+        { q: "23) Trong hệ thống máy tính, thiết bị nào sau đây là thiết bị nhập / xuất cơ bản", options: ["Bàn phím, Màn hình", "Bàn phím, Chuột, Máy chiếu", "Máy chiếu, Máy scan", "Máy In, Máy Scan, Máy Chiếu"], answer: 0 },
+        { q: "24) Tính chất nào sau đây là một trong các tính chất của bộ nhớ RAM", options: ["Lưu trữ dữ liệu vĩnh viễn", "Lưu trữ dữ liệu tạm thời khi máy tính hoạt động", "Người dùng chỉ đọc dữ liệu từ Ram, không ghi được", "Dữ liệu ghi trên Ram do nhà sản xuất ghi 1 lần khi sản xuất máy tính"], answer: 1 },
+        { q: "25) Các thiết bị nào sao đây có thể gắn trực tiếp vào máy khi đang hoạt động", options: ["USB, HDD, Ram, Thẻ Nhớ", "USB, Thẻ Nhớ, DVD, Ram", "Bàn phím, USB, Mouse, Ổ cứng di động", "USB, Thẻ Nhớ, ROM"], answer: 2 },
+        { q: "26) Thiết bị nào sau đây là bộ nhớ chính của máy tính", options: ["RAM, ROM", "USB", "Thẻ nhớ", "Ổ đĩa cứng"], answer: 0 },
+        { q: "27) Khái niệm nào sau đây là đúng khi nói về hệ điều hành?", options: ["Hệ điều hành là một phần mềm hệ thống quan trọng", "Hệ điều hành là phần mềm hệ thống điều khiển toàn bộ hoạt động của máy tính.", "Hệ điều hành là phần mềm hệ thống điều khiển toàn bộ cấu trúc của máy tính", "Hệ điều hành là phần mềm ứng dụng."], answer: 1 },
+        { q: "28) Khái niệm cơ bản về phần mềm?", options: ["Phần mềm là chương trình máy tính thực hiện các yêu cầu của người dùng", "Phần mềm là chương trình máy tính dùng điều khiển hoạt động của máy tính", "Phần mềm là chương trình máy tính dùng để khởi động máy tính", "Phần mềm là chương trình máy tính tự động thực hiện một số nhiệm vụ hay chức năng hoặc giải quyết một vấn đề cụ thể nào đó."], answer: 3 },
+        { q: "29) Phần mềm hệ thống là gì?", options: ["Những chương trình do hệ thống tạo ra", "Những chương trình tạo môi truờng làm việc và cung cấp dịch vụ cho các phần mềm khác", "Những chương trình thực thi theo yêu cầu của người dùng", "Những chương trình của hệ điều hành"], answer: 1 },
+        { q: "30) Thành phần nào sau đây là bộ phận xử lý và điều khiển hoạt động của máy tính?", options: ["ROM", "RAM", "Ổ cứng", "CPU"], answer: 3 },
+        { q: "31) Hệ điều hành Windows tương tác với người dùng thông qua?", options: ["Giao diện đồ họa", "Thiết bị nhập xuất", "Giao diện dòng lệnh", "Bàn phím"], answer: 0 },
+        { q: "32) Đơn vị đo lường thông tin cơ bản của máy tính là gì?", options: ["Byte", "Kilo Byte", "Mega Byte", "Giga Byte"], answer: 0 },
+        { q: "33) 1KB bằng bao nhiêu Byte?", options: ["1024 B", "1000 B", "2048 B", "948 B"], answer: 0 },
+        { q: "34) Các thiết bị nào sau đây sử dụng đơn vị đo thông tin cơ bản để đánh giá?", options: ["Đĩa cứng", "CPU", "Mainboard", "Màn hình"], answer: 0 },
+        { q: "35) Đáp án nào sau đây dùng để tìm các tập tin với tên có chứa ký tự thứ ba là a và có phần mở rộng là txt?", options: ["*a*.txt", "??a*.txt", "??a.txt", "*a??.txt"], answer: 1 },
+        { q: "36) Trong File Explorer có bao nhiêu cách hiển thị (View) các tập tin và thư mục", options: ["5", "6", "7", "8"], answer: 3 },
+        { q: "37) Trong file explorer, cách nào sau đây dùng để sao chép đường dẫn của một đối tượng được lưu trữ trong máy?", options: ["Chọn đối tượng cần sao chép đường dẫn, chọn tab Home, click nút Copy path", "Chọn đối tượng cần sao chép đường dẫn, chọn tab File, click nút Copy path", "Chọn đối tượng cần sao chép đường dẫn, chọn tab View, click nút Copy path", "Chọn đối tượng cần sao chép đường dẫn, chọn tab Share, click nút Copy path"], answer: 0 },
+        { q: "38) Lựa chọn nào sau đây không phải là một chức năng trên thước (Ruler)", options: ["Tab stop", "Left Indent", "Right Indent", "Center Indent"], answer: 3 },
+        { q: "39) Màu nền hoặc các hiệu ứng áp dụng trên một tài liệu chỉ hiển thị trong __________", options: ["Print Layout view", "Reading View", "Print Preview", "Outline View"], answer: 1 },
+        { q: "40) Tập tin tài liệu có thể được chia thành nhiều phần với các tùy chọn về định dạng khác nhau, mỗi phần được gọi là gì?", options: ["Page", "Document", "Section", "Page Setup"], answer: 2 },
+        { q: "41) Borders được áp dụng cho _______________", options: ["Cells", "Paragraph", "Text", "Cells, Text, Paragraph"], answer: 3 },
+        { q: "42) Tùy chọn nào sau đây không phải là thuộc tính lề của trang?", options: ["Left", "Right", "Center", "Top"], answer: 2 },
+        { q: "43) Portrait và Landscape là __________________", options: ["Page Orientation", "Paper Size", "Page Layout", "Page Margin"], answer: 0 },
+        { q: "44) Lựa chọn nào sau đây không thuộc nhóm font style?", options: ["Bold", "Italics", "Regular", "Superscript"], answer: 3 },
+        { q: "45) Chức năng giúp người dùng có thể gửi cùng một mẫu thư đến cho nhiều người khác nhau gọi là gì", options: ["Macros", "Template", "mail merge", "Merge cells"], answer: 2 },
+        { q: "46) Khi soạn thảo văn bản trong Word, Phím Home dùng để", options: ["Di chuyển con trỏ về đầu của tài liệu", "Di chuyển con trỏ đầu của đoạn văn", "Di chuyển con trỏ đầu của màn hình", "Di chuyển con trỏ đầu dòng"], answer: 3 },
+        { q: "47) Tổ hợp phím Ctrl + phím mũi tên phải được dùng để", options: ["Di chuyển con trỏ về bên phải của một từ", "Di chuyển con trỏ đến cuối dòng", "Di chuyển con trỏ cuối của tài liệu", "Di chuyển con trỏ xuống cuối của một đoạn"], answer: 0 },
+        { q: "48) Khi soạn thảo văn bản trong Word, phím End dùng để", options: ["Di chuyển con trỏ đến cuối dòng", "Di chuyển con trỏ cuối của tài liệu", "Di chuyển con trỏ cuối của đoạn văn", "Di chuyển con trỏ cuối của màn hình"], answer: 0 },
+        { q: "49) Tổ hợp phím “Ctrl + PageDown” được sử dụng để di chuyển con trỏ đến", options: ["Cuối một đoạn (Paragraph)", "Cuối trang (Page)", "Cuối dòng (Line)", "Đầu của trang tiếp theo"], answer: 3 },
+        { q: "50) Tổ hợp phím nào sau đây dùng để ẩn/hiện thanh Ribbon", options: ["Ctrl + F11", "Ctrl + F1", "Shift + F1", "Alt + F1"], answer: 1 },
+        { q: "51) Thao tác nào sau đây thực hiện chức năng ngắt trang", options: ["Đặt trỏ tại vị trí ngắt trang, chọn tab Insert-> Page Break", "Đặt trỏ tại vị trí ngắt trang, chọn tab Page Layout-> Breaks-> Page", "Đặt trỏ tại vị trí ngắt trang, chọn tab Insert-> Breaks-> Page", "Đặt trỏ tại vị trí ngắt trang, chọn tab Page Layout -> Page Break"], answer: 0 },
+        { q: "52) Lựa chọn nào sau đây dùng để ngắt phần (Section break) sao cho phần tiếp theo bắt đầu ở đầu trang tiếp theo", options: ["Section Breaks-> Next Page", "Section Breaks-> Continuous", "Section Breaks-> Even Page", "Section Breaks-> Odd Page"], answer: 0 },
+        { q: "53) Lựa chọn nào sau đây dùng để ngắt phần (Section break) sao cho phần tiếp theo bắt đầu ở đầu trang chẵn tiếp theo", options: ["Section Breaks-> Next Page", "Section Breaks-> Continuous", "Section Breaks-> Even Page", "Section Breaks-> Odd Page"], answer: 2 },
+        { q: "54) Tính năng nào giúp chèn nội dung từ Clipboard như một văn bản không có định dạng", options: ["Paste Special", "Format Painter", "Page Setup", "Styles"], answer: 0 },
+        { q: "55) Tổ hợp phím nào dùng để mở hộp thoại Find and Replace, và tab Goto được kích hoạt", options: ["Ctrl + G", "Ctrl + F", "Ctrl + H", "Ctrl + R"], answer: 0 },
+        { q: "56) Tổ hợp phím nào dùng để ngắt dòng", options: ["Ctrl + Enter", "Ctrl + Shift + Enter", "Shift + Enter", "Alt + Enter"], answer: 2 },
+        { q: "57) Kiểu hiển thị (View) nào sau đây không phải là kiểu hiển thị trong Word?", options: ["Print layout view", "Read mode view", "Master view", "Web layout view"], answer: 2 },
+        { q: "58) Cách nào sau đây dùng để chèn ngày giờ hiện hành vào tài liệu, và tự động cập nhật theo ngày giờ của hệ thống?", options: ["Chọn tab Insert, click nút Date & Time, trong hộp thoại Date and Time, đánh dấu chọn vào ô Automaticaly update", "Click chuột phải tại vị trí chèn ngày giờ, chọn Update field", "Trong trang Display của hộp thoại Word Options, đánh dấu chọn vào mục Update before Printing", "Mặc định ngày giờ tự động cập nhật"], answer: 0 },
+        { q: "59) Cách nào sau đây dùng để chèn các biểu tượng (symbols) bằng chức năng Autocorrect?", options: ["Trong hộp thoại Symbols, chọn biểu tượng, click nút AutoCorrect, nhập ký tự thay thế trong ô Replace, OK.", "Trong hộp thoại Symbols, chọn biểu tượng, click nút Shortcut key, nhập tên phím tắt, assign", "Trong hộp thoại symbole, chọn biểu tượng, click nút AutoCorrect, nhập ký tự thay thế trong ô Replace, click Add, click OK", "Không thực hiện được chức năng này"], answer: 2 },
+        { q: "60) Lựa chọn nào sau đây là các thuộc tính của lề trang (Margins)", options: ["Top, Bottom, left, Right", "Top, Bottom, Midle, Center", "Left, Right, Center, Justify", "Top, Bottom, Left, Right, Center"], answer: 0 },
+        { q: "61) Portrait và Landscape là các kiểu của __________________", options: ["Page Orientation", "Paper Size", "Page Layout", "Page Margin"], answer: 0 },
+        { q: "62) Để tiêu đề đầu trang của Section thứ 2 không trùng với tiêu đề đầu trang của section thứ nhất, trước khi soạn thảo nội dung tiêu đề đầu trang trong section thứ 2, người dùng phải tắt chức năng gì trên thanh công cụ Header & Footer?", options: ["Differente First Page", "Differente Odd & Even Pages", "Link to Previous.", "Differente First section"], answer: 2 },
+        { q: "63) Khi tạo bảng bằng chức năng Insert Table, trong hộp thoại Insert Table, tùy chọn nào sẽ tạo ra một bảng mới có độ rộng của cột là nhỏ nhất?", options: ["Fixed column width", "AutoFit contents", "AutoFit windows", "AutoFit Page"], answer: 1 },
+        { q: "64) Thông báo lỗi nào cho biết khi một số có định dạng rộng hơn độ rộng của một ô?", options: ["####", "#Div/0!", "#div@", "#REF!"], answer: 0 },
+        { q: "65) Khi cần biểu diễn xu hướng doanh thu của nhân viên bán hàng trong mỗi tháng, biểu đồ nào là phù hợp nhất?", options: ["Pie chart", "Row chart", "Line chart", "Column chart"], answer: 2 },
+        { q: "66) Để giữ cột tiêu đề hoặc dòng tiêu đề ở vị trí cố định sao cho chúng không di chuyển khi cuộn bảng tính, lệnh nào sau đây sẽ được sử dụng", options: ["Unfreeze Panes", "Freeze Panes", "Split", "Hold titles"], answer: 1 },
+        { q: "67) Khi sao chép một công thức", options: ["Excel xóa bản gốc của công thức", "Excel chỉnh sửa các ô tham chiếu trong công thức mới được sao chép", "Excel sẽ điều chỉnh các ô tham chiếu tuyệt đối", "Excel không điều chỉnh các ô tham chiếu tương đối"], answer: 1 },
+        { q: "68) Lựa chọn nào sau đây không là dữ liệu hợp lệ trong excel", options: ["Number", "Character", "Label", "Date/Time"], answer: 1 },
+        { q: "69) Lệnh nào dùng để tách cửa sổ làm việc của Excel thành hai cửa sổ", options: ["Chọn tab View-> Split", "Chọn tab View -> Window ->Split", "Chọn tab Home -> Split", "Chọn tab ReView-> Split"], answer: 1 },
+        { q: "70) Ký hiệu nào sau đây dùng để nối chuỗi?", options: ["‘", "!", "#", "&"], answer: 3 },
+        { q: "71) Trong excel, có thực hiện phép tính tổng của dãy nhiều ô nằm liền kề nhau một cách tự động bằng cách chọn chức năng nào sau đây?", options: ["AutoFill", "Auto correct", "Auto sum", "Auto format"], answer: 2 },
+        { q: "72) Hàm nào sau đây dùng để lấy phần dư của phép chia", options: ["Round", "Fact", "Mod", "Div"], answer: 2 },
+        { q: "73) Thiết lập định dạng cho ô chứa dữ liệu số 5436.8 có dạng #,##0.00, kết quả hiển thị là gì?", options: ["5,430.00", "5,436.80", "5,436.8", "5,437.00"], answer: 1 },
+        { q: "74) Hàm nào trả về ngày và giờ hiện hành của máy?", options: ["Date()", "Today()", "Now()", "Time()"], answer: 2 },
+        { q: "75) Hàm COUNT() dùng để đếm___________", options: ["Các ô chứa dữ liệu số", "Các ô chứa dữ liệu text", "Các ô rỗng", "Các ô không rỗng"], answer: 0 },
+        { q: "76) Tổ hợp phím nào dùng để chọn một cột", options: ["Ctrl+Space Bar", "Ctrl+Page Up", "Ctrl+Enter", "Ctrl+Shift +Enter"], answer: 0 },
+        { q: "77) Excel hiển thị địa chỉ của ô hiện hành trong __________", options: ["Formula bar", "Status Bar", "Name Box", "Title Bar"], answer: 2 },
+        { q: "78) Phím tắt nào dùng để tạo biểu đồ biểu diễn khối dữ liệu đang được chọn, biểu đồ được tạo trong một sheet mới", options: ["F2", "F4", "F8", "F11"], answer: 3 },
+        { q: "79) Công thức nào sau đây dùng để tìm giá trị cao nhất trong một dãy giá trị:", options: ["MAX(B1:B3)", "MAXIMUM (B1:B3)", "HIGH (B1:B3)", "HIGHEST(B1:B3)"], answer: 0 },
+        { q: "80) Trong excel, tổ hợp phím nào sau đây dùng để chèn ngày hiện hành?", options: ["Ctrl + D", "Ctrl + T", "Ctrl + ;", "Ctrl + /"], answer: 2 },
+        { q: "81) Nếu nhập 4/6 vào một ô trong bảng tính excel, không có bất kỳ định dạng nào thì excel xem đây là kiểu dữ liệu gì?", options: ["Phân số", "Số", "Text", "Ngày"], answer: 3 },
+        { q: "82) Ô A1 chứa chuỗi “what you see”, B1 chứa chuỗi “what you get”, công thức nào sau đây trả về chuỗi “what you see is what you get”", options: ["A1&”is”&B1", "A1+”is”+B1", "A1#”is”#B1", "A1$”is”$B1"], answer: 0 },
+        { q: "83) Tổ hợp phím nào dùng để ẩn một dòng trong bảng tính", options: ["Ctrl + H", "Ctrl + R", "Ctrl + 9", "Ctrl + -"], answer: 2 },
+        { q: "84) Lựa chọn giúp người dùng định dạng tất cả các số âm có dạng đậm, màu đỏ, gọi là", options: ["Conditional Formatting", "Compare Formatting", "Negative Formatting", "Zero Formatting"], answer: 0 },
+        { q: "85) Loại hiệu ứng nào dùng để gán cho đối tượng đề đối tượng thoát khỏi màn hình đang trình chiếu", options: ["Entrance", "Emphasis", "Exit", "Motion Path"], answer: 2 },
+        { q: "86) Phát biểu nào sau đây là sai khi gán hiệu ứng cho các đối tượng trên slide?", options: ["Một đối tượng trên slide chỉ được gán một hiệu ứng", "Một đối tượng có thể gán nhiều hiệu ứng", "Nhiều đối tượng có thể gán cùng một loại hiệu ứng", "Có thể gán âm thanh kèm theo hiệu ứng"], answer: 0 },
+        { q: "87) Thao tác nào sau đây dùng để chọn một hyperlink trong slide khi dang trình chiếu", options: ["Ctrl +K", "Ctrl +H", "Tab", "Ctrl +L"], answer: 2 },
+        { q: "88) Hiệu ứng đặc biệt được sử dụng để giới thiệu các slide trong một bài thuyết trình này được gọi là", options: ["Effects", "Custom animations", "Transitions", "Present animations"], answer: 2 },
+        { q: "89) Cách nào sau đây dùng để đưa ảnh nền thống nhất cho tất cả các slide?", options: ["Tạo template", "Tạo slide master", "Sử dụng Autocorrect wizard", "Sử dụng Backgound"], answer: 1 },
+        { q: "90) Cách nào sau đây dùng để tạo ra các trang chú thích, ghi chú và logo hiển thị trên mỗi trang?", options: ["Chèn chú thích và logo vào slide master", "Chèn chú thích và logo vào từng slide riêng biệt", "Chèn logo vào trang chú thích của slide", "Không thê chèn chú thích vào slide"], answer: 0 },
+        { q: "91) Kiểu View nào không là kiểu View trong PowerPoint?", options: ["Slide Show view", "Slide view", "Outline view", "Presentation view"], answer: 3 },
+        { q: "92) Trong PowerPoint, kiểu View nào là tốt nhất để thêm hiệu ứng transitions?", options: ["Slide show view", "Slide sorter view", "Slide view", "Notes view"], answer: 1 },
+        { q: "93) Tổ hợp phím tắt nào sau đây dùng để ẩn các lệnh trên thanh Ribbon?", options: ["Shift +F1", "Ctrl+F1", "Alt+F1", "Ctrl+Shift+F1"], answer: 1 },
+        { q: "94) Chức năng format Painter được sử dụng để làm gì?", options: ["Để làm cho bức tranh trên slide phong phú hơn", "Để tạo một hình nền đẹp trên một slide", "Để sao chép định dạng của một đối tượng này sang đối tượng khác và ngược lại", "Để thay đổi màu nền của slide"], answer: 2 },
+        { q: "95) Để tên tác giả xuất hiện ở cuối mỗi slide khi trình chiếu, thao tác nào sau đây là đúng?", options: ["Chọn tab Insert, trong nhóm lệnh Text, click Header&Footer, nhập tên tác giả vào Footer", "Chọn tab Insert, trong nhóm lệnh slide, click Header&Footer, nhập tên tác giả vào Footer", "Chọn tab Insert, trong nhóm lệnh slide, chọn slide master, click nút Header&Footer", "Chọn tab Insert, click Header&Footer, nhập tên tác giả vào Footer"], answer: 0 },
+        { q: "96) Để xem trước hiệu ứng motion path, trong animation pane, thực hiện chức năng nào sau đây?", options: ["Show effect button", "Click nút Play from", "Double click vào motion path", "Click nút Play"], answer: 3 },
+        { q: "97) Cách nào sau đây dùng để gán hiệu ứng chuyển từ slide này sang slide khác?", options: ["Chọn tab Transitions, chọn loại hiệu ứng trong nhóm lệnh transition to this slide.", "Chọn tab Animations, chọn loại hiệu ứng trong nhóm lệnh Animaiton, chọn loại hiệu ứng.", "Chọn tab Animations, chọn loại hiệu ứng trong nhóm lệnh transition, chọn loại hiệu ứng.", "Chọn tab Animations, chọn loại hiệu ứng trong nhóm Slide, chọn loại hiệu ứng"], answer: 0 },
+        { q: "98) Chọn tab Transition, tại mục Duration, nhập 00:05 giây, click Apply to all slide, thao tác này để làm gì?", options: ["Chỉ định thời gian trình chiếu 1 slide.", "Khoảng thời gian từ khi kết thúc slide trước đến khi slide tiếp theo được trình chiếu.", "Slide tự động trình chiếu sau 00:05 giây", "Xác định thời gian chuyển từ slide này đến slide kế tiếp"], answer: 3 },
+        { q: "99) Để in các Slide theo thứ tự 1,3,6,9, chọn tab File, chọn trang Print và thực hiện thao tác nào sau đây?", options: ["Chọn Print Current Slide", "Trong khung Slide, nhập 1,3,6,9", "Chọn All, nhập vào 1,3,6,9", "Setting, chọn Slides, nhập 1,3,6,9"], answer: 3 },
+        { q: "100) Chèn 1 đoạn nhạc vào Slide và thiết lập thuộc tính “ Play across slides”, ý nghĩa của thuộc tính này là gì?", options: ["Đoạn nhạc sẽ chạy xuyên suốt các slide", "Chạy hết đoạn nhạc mới chuyển slide", "Tự động tắt nhạc khi trình chiếu", "Không biểu hiện gì khi thực hiện trình chiếu"], answer: 0 },
+        { q: "101) Khi gán hiệu ứng cho các đối tượng, thuộc tính nào cần thiết lập để đối tượng sau tự động xuất hiện sau đối tượng trước đó?", options: ["Chọn đối tượng, trong Animation Pane, chọn hiệu ứng, chọn lệnh Start With Previous", "Chọn đối tượng, trong Animation Pane, chọn hiệu ứng, chọn lệnh Start on Click", "Chọn đối tượng, trong Animation Pane, chọn hiệu ứng, chọn lệnh Start After Previous", "Chọn đối tượng, chọn tab Transitions, chọn hiệu ứng, chọn lệnh Start After Previous"], answer: 2 }
+    ];
+
+    // Render danh sách câu hỏi
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+
+        quizData.forEach((data, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card p-4 mb-4';
+            card.id = `q-card-${index}`;
+
+            let optionsHTML = '';
+            data.options.forEach((opt, optIndex) => {
+                optionsHTML += `
+                    <div class="col-12 mb-2">
+                        <label class="option-label w-100">
+                            <input class="form-check-input" type="radio" name="question_${index}" value="${optIndex}">
+                            <span>${opt}</span>
+                        </label>
+                    </div>
+                `;
+            });
+
+            // Tách phần số thứ tự và câu hỏi
+            const questionText = data.q.replace(/^\d+\)\s*/, '');
+
+            card.innerHTML = `
+                <div class="d-flex align-items-start mb-3">
+                    <span class="question-number fs-6">${index + 1}</span>
+                    <h5 class="fw-bold fs-6 mb-0 pt-1 text-secondary">${questionText}</h5>
+                </div>
+                <div class="row gx-2">
+                    ${optionsHTML}
+                </div>
+                <div class="badge-answer-correct mt-3" id="correct-msg-${index}" style="display: none;">
+                    🎯 Đáp án chuẩn xác: ${data.options[data.answer]}
+                </div>
+                <div class="badge-answer-wrong mt-2" id="wrong-msg-${index}" style="display: none;"></div>
+            `;
+
+            container.appendChild(card);
+        });
+    }
+
+    // Xử lý nộp bài
+    function submitQuiz() {
+        let score = 0;
+
+        quizData.forEach((data, index) => {
+            const card = document.getElementById(`q-card-${index}`);
+            const selectedInput = document.querySelector(`input[name="question_${index}"]:checked`);
+            const correctMsg = document.getElementById(`correct-msg-${index}`);
+            const wrongMsg = document.getElementById(`wrong-msg-${index}`);
+
+            card.classList.remove('correct-card', 'incorrect-card');
+            correctMsg.style.display = 'none';
+            wrongMsg.style.display = 'none';
+
+            if (selectedInput) {
+                const userChoice = parseInt(selectedInput.value);
+                if (userChoice === data.answer) {
+                    score++;
+                    card.classList.add('correct-card');
+                } else {
+                    card.classList.add('incorrect-card');
+                    wrongMsg.innerText = `❌ Lựa chọn của bạn: ${data.options[userChoice]}`;
+                    wrongMsg.style.display = 'block';
+                    correctMsg.style.display = 'block';
+                }
+            } else {
+                card.classList.add('incorrect-card');
+                wrongMsg.innerText = `⚠️ Bạn chưa đưa ra lựa chọn!`;
+                wrongMsg.style.display = 'block';
+                correctMsg.style.display = 'block';
+            }
+        });
+
+        // Báo kết quả
+        const total = quizData.length;
+        const percentage = ((score / total) * 100).toFixed(1);
+
+        document.getElementById('scoreText').innerText = `${score} / ${total}`;
+        document.getElementById('percentageText').innerText = `${percentage}%`;
+        document.getElementById('resultBox').style.display = 'block';
+
+        // Đổi trạng thái nút bấm
+        document.getElementById('submitBtn').style.display = 'none';
+        document.getElementById('restartBtn').style.display = 'inline-block';
+
+        // Cuộn trang mượt lên dashboard
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reset lại bài làm
+    function resetQuiz() {
+        document.getElementById('quizForm').reset();
+        document.getElementById('resultBox').style.display = 'none';
+        document.getElementById('submitBtn').style.display = 'inline-block';
+        document.getElementById('restartBtn').style.display = 'none';
+
+        quizData.forEach((_, index) => {
+            const card = document.getElementById(`q-card-${index}`);
+            card.classList.remove('correct-card', 'incorrect-card');
+            document.getElementById(`correct-msg-${index}`).style.display = 'none';
+            document.getElementById(`wrong-msg-${index}`).style.display = 'none';
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Khởi chạy khi load xong trang
+    window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
